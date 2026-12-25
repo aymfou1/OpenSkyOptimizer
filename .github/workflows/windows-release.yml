@@ -8,7 +8,9 @@ on:
     tags:
       - "v*"
     paths:
+      - ".github/workflows/windows-release.yml"
       - "source/archive-parts/**"
+      - "source/PUBLISH_V3_2_0.txt"
 
 permissions:
   contents: write
@@ -29,19 +31,26 @@ jobs:
           $parts = @(Get-ChildItem -Path $partsDir -Filter "part-*.bin" | Sort-Object Name)
           $actualNames = @($parts | ForEach-Object { $_.Name })
           if (($actualNames -join "|") -ne ($expectedNames -join "|")) {
-            Write-Error "Expected exactly 12 ordered source archive parts in $partsDir."
+            Write-Error "Expected exactly 12 ordered base64 source archive parts in $partsDir."
             exit 1
           }
-          New-Item -ItemType Directory -Force -Path "source" | Out-Null
-          $stream = [System.IO.File]::Open($archive, [System.IO.FileMode]::Create)
-          try {
-            foreach ($part in $parts) {
-              $bytes = [System.IO.File]::ReadAllBytes($part.FullName)
-              $stream.Write($bytes, 0, $bytes.Length)
-            }
-          } finally {
-            $stream.Dispose()
+
+          $encoded = [System.Text.StringBuilder]::new()
+          foreach ($part in $parts) {
+            $chunk = (Get-Content -LiteralPath $part.FullName -Raw).Trim()
+            [void]$encoded.Append($chunk)
           }
+
+          try {
+            $archiveBytes = [Convert]::FromBase64String($encoded.ToString())
+          } catch {
+            Write-Error "The source archive parts do not form valid base64: $_"
+            exit 1
+          }
+
+          New-Item -ItemType Directory -Force -Path "source" | Out-Null
+          [System.IO.File]::WriteAllBytes($archive, $archiveBytes)
+
           $expectedHash = "095818ef8690b9a1be63badb0b3b555215c7ce64e9a2f4333ac8813695f37d36"
           $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
           if ($actualHash -ne $expectedHash) {
