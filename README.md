@@ -1,6 +1,6 @@
 # OpenSky Optimizer
 
-> **Repository contents:** This initial commit publishes the project overview, setup documentation, contribution guidance, security policy, and issue templates. The application source code and Windows executable/release assets have not yet been uploaded to this repository.
+> **Release status:** The project overview, setup documentation, complete 3.2.0 source archive (stored as verified encoded parts), GPL licence, and Windows release workflow are published here. The Windows executable is built and attached automatically after the workflow passes all checks.
 
 A lightweight Windows companion bridge for connecting OpenSky to cloud-based vision-language models through an OpenAI-compatible local API.
 
@@ -34,14 +34,15 @@ This version intentionally excludes NVIDIA. Provider model IDs are fixed by the 
 
 ## Download and install
 
-1. Download the Windows x64 ZIP from the project's GitHub Releases page when a release asset is published.
-2. Extract the ZIP to a folder you can find again.
-3. Run `OpenSkyOptimizer.exe`.
-4. Create API keys with the providers you intend to use:
+1. Open the project's [GitHub Releases](https://github.com/aymfou1/OpenSkyOptimizer/releases) page.
+2. Download the Windows x64 ZIP from the latest verified release.
+3. Extract the ZIP to a folder you can find again.
+4. Run `OpenSkyOptimizer.exe`.
+5. Create API keys with the providers you intend to use:
    - OpenRouter: https://openrouter.ai/settings/keys
    - Groq: https://console.groq.com/keys
-5. Enter the keys in the companion's local setup page, save, then run the provider compatibility tests.
-6. In OpenSky, choose **Connect your own server** and enter:
+6. Enter the keys in the companion's local setup page, save, then run the provider compatibility tests.
+7. In OpenSky, choose **Connect your own server** and enter:
 
    | Setting | Value |
    |---|---|
@@ -85,7 +86,7 @@ On Windows, from the extracted source directory:
 build_windows.bat
 ```
 
-The build script targets Windows x64 with CGO disabled. To run tests in an environment with Go installed:
+To run checks in an environment with Go installed:
 
 ```sh
 go test ./...
@@ -95,15 +96,15 @@ go vet ./...
 
 See [ROADMAP.md](ROADMAP.md) for the development and growth plan, [CHANGELOG.md](CHANGELOG.md) for version history, and [docs/QUICKSTART.md](docs/QUICKSTART.md) for a compact installation checklist.
 
-
-
 ## Build and release automation
 
-The repository includes a Windows x64 build workflow. It expects the verified source archive at `source/OpenSkyOptimizer-v3.2.0-source.zip`. See [source upload instructions](source/UPLOAD_INSTRUCTIONS.md). Once the archive is committed, the workflow can be run manually from the GitHub Actions tab. Pushing a version tag beginning with `v` builds and attaches the EXE, ZIP, and SHA-256 file to a GitHub Release.
+The complete 3.2.0 source archive is stored in `source/archive-parts/` as 12 ordered base64 chunks. The Windows Actions workflow concatenates and decodes those chunks, verifies the SHA-256 checksum, extracts the source, checks formatting, runs tests and `go vet`, builds the Windows x64 executable, and packages the release assets. The initial verified prerelease is triggered by the release marker in `source/PUBLISH_V3_2_0.txt`; later releases are triggered by version tags beginning with `v`.
+
+[View GitHub Actions](https://github.com/aymfou1/OpenSkyOptimizer/actions) · [View releases](https://github.com/aymfou1/OpenSkyOptimizer/releases)
 
 ## Project progress
 
-The roadmap, troubleshooting guide, community policies, issue templates, and documentation checks are published. The complete 3.2.0 source archive, including the GPL-3.0-or-later licence, is stored in `source/archive-parts/`. The Windows release workflow reassembles the archive and verifies its SHA-256 before running formatting checks, tests, `go vet`, and the Windows x64 build. **The public GitHub Release is pending the first tagged build.** Follow [Issue #2](https://github.com/aymfou1/OpenSkyOptimizer/issues/2) for release tracking.
+The roadmap, troubleshooting guide, community policies, issue templates, documentation checks, full source archive, and GPL-3.0-or-later licence are published. The Windows release workflow performs source integrity checks, formatting checks, tests, static analysis, and a Windows x64 build before attaching the executable and matching source to a GitHub Release. **The first public binary release remains experimental until the workflow completes successfully.**
 
 [![Repository checks](https://github.com/aymfou1/OpenSkyOptimizer/actions/workflows/repo-checks.yml/badge.svg)](https://github.com/aymfou1/OpenSkyOptimizer/actions/workflows/repo-checks.yml)
 
