@@ -1,0 +1,4 @@
+OpenSky Optimizer
+Version: 3.2.0
+Target: Windows x64
+Provider routes: OpenRouter Free (primary), Groq Free Plan (fallback)
