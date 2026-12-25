@@ -1,0 +1,28 @@
+# Build outputs
+*.exe
+*.dll
+*.so
+*.dylib
+/build/
+/dist/
+/release/
+
+# Go
+/vendor/
+/coverage.out
+*.test
+
+# Local configuration and secrets
+.env
+.env.*
+*.local
+settings.json
+config.local.json
+secrets/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
