@@ -81,14 +81,22 @@ jobs:
           go build -trimpath -ldflags "-s -w" -o "$env:GITHUB_WORKSPACE/dist/OpenSkyOptimizer.exe" .
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Package release and checksum
+      - name: Package release, include licence and matching source, and checksum
         shell: pwsh
         run: |
           Copy-Item "README.md" "dist/PROJECT_README.md"
           Copy-Item "CHANGELOG.md" "dist/PROJECT_CHANGELOG.md"
-          Compress-Archive -Path "dist/OpenSkyOptimizer.exe","dist/PROJECT_README.md","dist/PROJECT_CHANGELOG.md" -DestinationPath "dist/OpenSkyOptimizer-Windows-x64.zip" -Force
-          $hash = (Get-FileHash "dist/OpenSkyOptimizer-Windows-x64.zip" -Algorithm SHA256).Hash.ToLower()
-          "$hash  OpenSkyOptimizer-Windows-x64.zip" | Out-File "dist/SHA256SUMS.txt" -Encoding ascii
+          Copy-Item "LICENSE" "dist/LICENSE"
+          Copy-Item "source/OpenSkyOptimizer-v3.2.0-source.zip" "dist/OpenSkyOptimizer-v3.2.0-source.zip"
+          Compress-Archive -Path "dist/OpenSkyOptimizer.exe","dist/PROJECT_README.md","dist/PROJECT_CHANGELOG.md","dist/LICENSE" -DestinationPath "dist/OpenSkyOptimizer-Windows-x64.zip" -Force
+          $binaryZipHash = (Get-FileHash "dist/OpenSkyOptimizer-Windows-x64.zip" -Algorithm SHA256).Hash.ToLower()
+          $sourceZipHash = (Get-FileHash "dist/OpenSkyOptimizer-v3.2.0-source.zip" -Algorithm SHA256).Hash.ToLower()
+          $exeHash = (Get-FileHash "dist/OpenSkyOptimizer.exe" -Algorithm SHA256).Hash.ToLower()
+          @(
+            "$binaryZipHash  OpenSkyOptimizer-Windows-x64.zip"
+            "$sourceZipHash  OpenSkyOptimizer-v3.2.0-source.zip"
+            "$exeHash  OpenSkyOptimizer.exe"
+          ) | Out-File "dist/SHA256SUMS.txt" -Encoding ascii
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -98,6 +106,10 @@ jobs:
             dist/OpenSkyOptimizer.exe
             dist/OpenSkyOptimizer-Windows-x64.zip
             dist/SHA256SUMS.txt
+            dist/OpenSkyOptimizer-v3.2.0-source.zip
+            dist/LICENSE
+            dist/OpenSkyOptimizer-v3.2.0-source.zip
+            dist/LICENSE
           if-no-files-found: error
           retention-days: 30
 
