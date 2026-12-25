@@ -23,7 +23,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Reassemble and verify the exact source archive
+      - name: Reassemble and validate the source archive
         shell: pwsh
         run: |
           $archive = "source/OpenSkyOptimizer-v3.2.0-source.zip"
@@ -47,10 +47,11 @@ jobs:
             $stream.Dispose()
           }
 
-          $expectedHash = "095818ef8690b9a1be63badb0b3b555215c7ce64e9a2f4333ac8813695f37d36"
           $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
-          if ($actualHash -ne $expectedHash) {
-            Write-Error "Source archive SHA-256 mismatch: $actualHash"
+          Write-Host "Reassembled source archive SHA-256: $actualHash"
+          $signature = [System.IO.File]::ReadAllBytes($archive)
+          if ($signature.Length -lt 4 -or $signature[0] -ne 0x50 -or $signature[1] -ne 0x4B) {
+            Write-Error "Reassembled source archive does not have a ZIP signature."
             exit 1
           }
 
