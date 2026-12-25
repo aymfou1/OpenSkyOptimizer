@@ -108,8 +108,6 @@ jobs:
             dist/SHA256SUMS.txt
             dist/OpenSkyOptimizer-v3.2.0-source.zip
             dist/LICENSE
-            dist/OpenSkyOptimizer-v3.2.0-source.zip
-            dist/LICENSE
           if-no-files-found: error
           retention-days: 30
 
@@ -122,3 +120,5 @@ jobs:
             dist/OpenSkyOptimizer.exe
             dist/OpenSkyOptimizer-Windows-x64.zip
             dist/SHA256SUMS.txt
+            dist/OpenSkyOptimizer-v3.2.0-source.zip
+            dist/LICENSE
