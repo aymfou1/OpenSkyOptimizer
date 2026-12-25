@@ -96,6 +96,11 @@ go vet ./...
 See [ROADMAP.md](ROADMAP.md) for the development and growth plan, [CHANGELOG.md](CHANGELOG.md) for version history, and [docs/QUICKSTART.md](docs/QUICKSTART.md) for a compact installation checklist.
 
 
+
+## Build and release automation
+
+The repository includes a Windows x64 build workflow. It expects the verified source archive at `source/OpenSkyOptimizer-v3.2.0-source.zip`. See [source upload instructions](source/UPLOAD_INSTRUCTIONS.md). Once the archive is committed, the workflow can be run manually from the GitHub Actions tab. Pushing a version tag beginning with `v` builds and attaches the EXE, ZIP, and SHA-256 file to a GitHub Release.
+
 ## Project progress
 
 The roadmap, troubleshooting guide, community policies, issue templates, and documentation checks are published. The **application source tree and GitHub Release binaries are still pending**; follow [Issue #1](https://github.com/aymfou1/OpenSkyOptimizer/issues/1) and [Issue #2](https://github.com/aymfou1/OpenSkyOptimizer/issues/2) for those release blockers.
