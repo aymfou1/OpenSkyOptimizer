@@ -95,6 +95,21 @@ go vet ./...
 
 See [ROADMAP.md](ROADMAP.md) for the development and growth plan, [CHANGELOG.md](CHANGELOG.md) for version history, and [docs/QUICKSTART.md](docs/QUICKSTART.md) for a compact installation checklist.
 
+
+## Project progress
+
+The roadmap, troubleshooting guide, community policies, issue templates, and documentation checks are published. The **application source tree and GitHub Release binaries are still pending**; follow [Issue #1](https://github.com/aymfou1/OpenSkyOptimizer/issues/1) and [Issue #2](https://github.com/aymfou1/OpenSkyOptimizer/issues/2) for those release blockers.
+
+[![Repository checks](https://github.com/aymfou1/OpenSkyOptimizer/actions/workflows/repo-checks.yml/badge.svg)](https://github.com/aymfou1/OpenSkyOptimizer/actions/workflows/repo-checks.yml)
+
+## How to help
+
+- Try the setup guide once a public binary release is available.
+- Report reproducible problems using the [bug report template](https://github.com/aymfou1/OpenSkyOptimizer/issues/new?template=bug_report.md).
+- Propose focused improvements using the [feature request template](https://github.com/aymfou1/OpenSkyOptimizer/issues/new?template=feature_request.md).
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before participating.
+- Never post API keys, private screenshots, or sensitive prompts in public issues.
+
 ## Known limitations
 
 - Cloud availability, free quotas, and model routing are controlled by the providers.
