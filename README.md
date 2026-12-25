@@ -1,5 +1,7 @@
 # OpenSky Optimizer
 
+> **Repository contents:** This initial commit publishes the project overview, setup documentation, contribution guidance, security policy, and issue templates. The application source code and Windows executable/release assets have not yet been uploaded to this repository.
+
 A lightweight Windows companion bridge for connecting OpenSky to cloud-based vision-language models through an OpenAI-compatible local API.
 
 **Current package:** 3.2.0 · **Target:** Windows 10/11 x64 · **Default local endpoint:** `http://127.0.0.1:8765/v1`
