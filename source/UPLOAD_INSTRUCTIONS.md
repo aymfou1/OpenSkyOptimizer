@@ -1,27 +1,24 @@
 # OpenSky Optimizer 3.2.0 release process
 
-The complete source archive is stored in this repository as 12 exact binary parts under `source/archive-parts/`. The Windows workflow reassembles it and verifies the expected SHA-256 before extracting or building.
+The complete source archive is already stored in this repository as 12 ordered binary parts under `source/archive-parts/`. You do not need to upload the source archive manually.
 
-## First verified public prerelease
+## Automated Windows build
 
-The first public prerelease is published automatically by the Windows workflow after all of these steps pass:
+The GitHub Actions workflow:
 
-- Reassemble and verify the source archive.
-- Extract source and check required files.
-- Check Go formatting.
-- Run Go tests.
-- Run `go vet`.
-- Build the Windows x64 executable.
-- Package the executable, source archive, licence, and checksums.
+1. Reassembles the source archive and checks its ZIP signature.
+2. Extracts the source and verifies the required Go files.
+3. Checks Go formatting.
+4. Runs `go test ./...`.
+5. Runs `go vet ./...`.
+6. Builds the Windows x64 executable.
+7. Packages the executable, Windows ZIP, matching source archive, GPL licence, and SHA-256 checksums.
+8. Uploads a 30-day Actions artifact and publishes a GitHub prerelease.
 
-The release will be tagged `v3.2.0` and marked as an experimental prerelease. Its assets are the Windows executable, Windows ZIP, original source ZIP, SHA-256 checksum file, and GPL licence.
+The initial verified build is available from the [GitHub Actions run](https://github.com/aymfou1/OpenSkyOptimizer/actions). The first attempt to update an existing `v3.2.0` release was blocked by GitHub integration permissions, so the workflow now uses a fresh prerelease tag, `v3.2.0-verified.1`, to avoid modifying that existing release.
 
 ## Future versions
 
-For a later version, update the version and source archive, then push a version tag such as `v3.3.0`. The same workflow builds and attaches the release assets for that tag.
-
-Expected SHA-256 for the 3.2.0 source archive:
-
-`095818ef8690b9a1be63badb0b3b555215c7ce64e9a2f4333ac8813695f37d36`
+For a later version, update the version and source archive, then push a version tag such as `v3.3.0`. The same workflow builds and attaches the release assets.
 
 Do not upload API keys, local settings, user screenshots, private logs, or personal data.
