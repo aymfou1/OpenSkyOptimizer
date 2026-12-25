@@ -3,8 +3,12 @@ name: Windows build and release
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - "v*"
+    paths:
+      - "source/archive-parts/**"
 
 permissions:
   contents: write
