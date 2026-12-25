@@ -122,6 +122,12 @@ The roadmap, troubleshooting guide, community policies, issue templates, and doc
 - The application has not been validated on every Windows device. Hardware-specific performance should be tested on the target PC.
 - It is a companion bridge, not an official OpenSky plugin.
 
+## License
+
+OpenSky Optimizer is licensed under the **GNU General Public License v3.0 or later** (**GPL-3.0-or-later**). You may use, modify, and redistribute the software, including for a fee, provided you meet the GPL's conditions. When distributing object-code builds, distributors must also make the corresponding source available as required by the licence. Recipients retain the right to modify and redistribute the covered software under the same licence. See [LICENSE](LICENSE) for the full terms.
+
+This licence does not automatically cover third-party services, trademarks, or separately licensed components.
+
 ## Project status
 
 Version 3.2.0 is the current packaged version. It should be treated as an experimental companion until it has been tested on the target Windows PC with the user's own provider accounts.
