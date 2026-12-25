@@ -135,11 +135,23 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish GitHub Release for version tag
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+      - name: Publish the verified GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || (github.ref == 'refs/heads/main' && hashFiles('source/PUBLISH_V3_2_0.txt') != '')
+        uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v3.2.0' }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('OpenSky Optimizer {0}', github.ref_name) || 'OpenSky Optimizer 3.2.0' }}
+          body: |
+            First verified Windows x64 prerelease of OpenSky Optimizer.
+
+            Includes the Windows executable, matching Windows ZIP, corresponding source archive, GPL-3.0-or-later licence, and SHA-256 checksums.
+
+            This is an experimental release. Please report reproducible bugs and hardware compatibility feedback through GitHub Issues.
+          prerelease: ${{ github.ref == 'refs/heads/main' }}
+          draft: false
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
             dist/OpenSkyOptimizer.exe
             dist/OpenSkyOptimizer-Windows-x64.zip

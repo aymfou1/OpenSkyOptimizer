@@ -1,0 +1,5 @@
+OpenSky Optimizer 3.2.0 one-time release trigger.
+
+This file enables the first verified prerelease only after the Windows workflow has passed source integrity, formatting, tests, static analysis, and the Windows x64 build.
+
+Remove this marker after the prerelease is published.
