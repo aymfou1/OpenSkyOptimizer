@@ -93,7 +93,7 @@ go test -race ./...
 go vet ./...
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for version history and [docs/QUICKSTART.md](docs/QUICKSTART.md) for a compact installation checklist.
+See [ROADMAP.md](ROADMAP.md) for the development and growth plan, [CHANGELOG.md](CHANGELOG.md) for version history, and [docs/QUICKSTART.md](docs/QUICKSTART.md) for a compact installation checklist.
 
 ## Known limitations
 
