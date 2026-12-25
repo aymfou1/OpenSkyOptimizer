@@ -103,7 +103,7 @@ The repository includes a Windows x64 build workflow. It expects the verified so
 
 ## Project progress
 
-The roadmap, troubleshooting guide, community policies, issue templates, and documentation checks are published. The **application source tree and GitHub Release binaries are still pending**; follow [Issue #1](https://github.com/aymfou1/OpenSkyOptimizer/issues/1) and [Issue #2](https://github.com/aymfou1/OpenSkyOptimizer/issues/2) for those release blockers.
+The roadmap, troubleshooting guide, community policies, issue templates, and documentation checks are published. The complete 3.2.0 source archive, including the GPL-3.0-or-later licence, is stored in `source/archive-parts/`. The Windows release workflow reassembles the archive and verifies its SHA-256 before running formatting checks, tests, `go vet`, and the Windows x64 build. **The public GitHub Release is pending the first tagged build.** Follow [Issue #2](https://github.com/aymfou1/OpenSkyOptimizer/issues/2) for release tracking.
 
 [![Repository checks](https://github.com/aymfou1/OpenSkyOptimizer/actions/workflows/repo-checks.yml/badge.svg)](https://github.com/aymfou1/OpenSkyOptimizer/actions/workflows/repo-checks.yml)
 

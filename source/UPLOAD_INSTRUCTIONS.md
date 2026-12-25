@@ -1,27 +1,34 @@
-# Upload the GPL-licensed 3.2.0 source archive
+# Publish OpenSky Optimizer 3.2.0
 
-The source archive is ready and includes the complete Go source, build script, tests, documentation, and GPL-3.0-or-later licence.
+The complete source archive is already stored in this repository as 12 exact binary parts under `source/archive-parts/`. You do **not** need to upload the source ZIP manually.
 
-1. Download `OpenSkyOptimizer-v3.2.0-source.zip` from the maintainer's release package.
-2. Open the repository's `source/` folder on GitHub.
-3. Choose **Add file → Upload files**.
-4. Upload the ZIP as `OpenSkyOptimizer-v3.2.0-source.zip`.
-5. Commit the upload to `main`.
-6. To publish, open **Releases → Draft a new release** and create/publish the version tag `v3.2.0` (only if this tag is not already used).
+## Publish the release
 
-The tag starts the Windows release workflow. It checks formatting, runs tests and `go vet`, builds the Windows x64 executable, packages the GPL licence, and attaches these assets to the GitHub Release:
-- `OpenSkyOptimizer.exe`
-- `OpenSkyOptimizer-Windows-x64.zip`
-- `OpenSkyOptimizer-v3.2.0-source.zip`
-- `SHA256SUMS.txt`
-- `LICENSE`
+1. Open the repository's [Releases page](https://github.com/aymfou1/OpenSkyOptimizer/releases).
+2. Click **Draft a new release**.
+3. Create tag: `v3.2.0`.
+4. Set the target to `main`.
+5. Set the release title to `OpenSky Optimizer 3.2.0`.
+6. Use this description:
 
-Expected SHA-256 for the source archive:
+   > First public Windows x64 release of OpenSky Optimizer. Includes the Windows executable, matching source archive, and GPL-3.0-or-later licence. This is an experimental release; feedback and reproducible bug reports are welcome.
+
+7. Click **Publish release**.
+
+## What happens automatically
+
+Publishing the tag starts `.github/workflows/windows-release.yml`. The workflow:
+
+- Reassembles the 12 source parts into the original ZIP.
+- Verifies the exact SHA-256 before extracting anything.
+- Checks Go formatting, runs tests and `go vet`.
+- Builds the Windows x64 executable.
+- Publishes the executable, Windows ZIP, source ZIP, checksums, and GPL licence as release assets.
+
+Expected source archive SHA-256:
 
 `095818ef8690b9a1be63badb0b3b555215c7ce64e9a2f4333ac8813695f37d36`
 
-The expected repository path is:
-
-`source/OpenSkyOptimizer-v3.2.0-source.zip`
+Do not create a duplicate tag if `v3.2.0` already exists. Check the [tags page](https://github.com/aymfou1/OpenSkyOptimizer/tags) first.
 
 Do not upload API keys, local settings, user screenshots, private logs, or personal data.

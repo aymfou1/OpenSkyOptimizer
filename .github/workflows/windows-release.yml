@@ -16,12 +16,32 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Verify source archive is present
+      - name: Reassemble and verify the exact source archive
         shell: pwsh
         run: |
           $archive = "source/OpenSkyOptimizer-v3.2.0-source.zip"
-          if (!(Test-Path $archive)) {
-            Write-Error "Missing $archive. Upload the tested source archive from the project release package, then run this workflow again."
+          $partsDir = "source/archive-parts"
+          $expectedNames = 1..12 | ForEach-Object { "part-{0:D2}.bin" -f $_ }
+          $parts = @(Get-ChildItem -Path $partsDir -Filter "part-*.bin" | Sort-Object Name)
+          $actualNames = @($parts | ForEach-Object { $_.Name })
+          if (($actualNames -join "|") -ne ($expectedNames -join "|")) {
+            Write-Error "Expected exactly 12 ordered source archive parts in $partsDir."
+            exit 1
+          }
+          New-Item -ItemType Directory -Force -Path "source" | Out-Null
+          $stream = [System.IO.File]::Open($archive, [System.IO.FileMode]::Create)
+          try {
+            foreach ($part in $parts) {
+              $bytes = [System.IO.File]::ReadAllBytes($part.FullName)
+              $stream.Write($bytes, 0, $bytes.Length)
+            }
+          } finally {
+            $stream.Dispose()
+          }
+          $expectedHash = "095818ef8690b9a1be63badb0b3b555215c7ce64e9a2f4333ac8813695f37d36"
+          $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
+          if ($actualHash -ne $expectedHash) {
+            Write-Error "Source archive SHA-256 mismatch: $actualHash"
             exit 1
           }
 
