@@ -1,23 +1,27 @@
-# Upload the tested 3.2.0 source archive
+# Upload the GPL-licensed 3.2.0 source archive
 
-The source archive is prepared outside GitHub and is not yet committed to this repository.
+The source archive is ready and includes the complete Go source, build script, tests, documentation, and GPL-3.0-or-later licence.
 
-1. Download `OpenSkyOptimizer-v3.2.0-source.zip` from the project maintainer's supplied package.
+1. Download `OpenSkyOptimizer-v3.2.0-source.zip` from the maintainer's release package.
 2. Open the repository's `source/` folder on GitHub.
 3. Choose **Add file → Upload files**.
 4. Upload the ZIP as `OpenSkyOptimizer-v3.2.0-source.zip`.
 5. Commit the upload to `main`.
-6. Open **Actions → Windows build and release → Run workflow**.
-7. Confirm the Windows job passes tests, vet, and the build, then download its artifact.
+6. To publish, open **Releases → Draft a new release** and create/publish the version tag `v3.2.0` (only if this tag is not already used).
 
-The expected SHA-256 is:
+The tag starts the Windows release workflow. It checks formatting, runs tests and `go vet`, builds the Windows x64 executable, packages the GPL licence, and attaches these assets to the GitHub Release:
+- `OpenSkyOptimizer.exe`
+- `OpenSkyOptimizer-Windows-x64.zip`
+- `OpenSkyOptimizer-v3.2.0-source.zip`
+- `SHA256SUMS.txt`
+- `LICENSE`
 
-`4e81314faa7edb93fa03ace3efcd598d00dfd65507cf0ceadc1be08e163ea7d8`
+Expected SHA-256 for the source archive:
 
-The Windows workflow expects this exact repository path:
+`095818ef8690b9a1be63badb0b3b555215c7ce64e9a2f4333ac8813695f37d36`
+
+The expected repository path is:
 
 `source/OpenSkyOptimizer-v3.2.0-source.zip`
-
-To publish a formal GitHub Release, create a version tag such as `v3.2.0` after the source archive has been committed. The tag-triggered Windows workflow will build the executable, ZIP, and checksum and attach them to the release.
 
 Do not upload API keys, local settings, user screenshots, private logs, or personal data.
